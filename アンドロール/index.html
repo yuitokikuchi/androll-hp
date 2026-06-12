@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="下北沢の路地に佇むカフェダイニング &ROLL。ランチ、カフェ、ディナー、貸切パーティーまで。">
+  <title>&ROLL | Shimokitazawa Cafe Dining</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <!-- 店名を変更する場合はここを編集してください -->
+    <a class="site-logo" href="#hero" aria-label="&ROLL トップへ">&amp;ROLL</a>
+    <button class="menu-button" type="button" aria-controls="globalMenu" aria-expanded="false">
+      MENU
+    </button>
+  </header>
+
+  <nav class="global-menu" id="globalMenu" aria-hidden="true">
+    <div class="global-menu__bar">
+      <span>&amp;ROLL</span>
+      <button class="close-button" type="button">CLOSE</button>
+    </div>
+    <div class="global-menu__body">
+      <ul>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#eat-drink">EAT &amp; DRINK</a></li>
+        <li><a href="#coupon">COUPON</a></li>
+        <li><a href="#scene">SCENE</a></li>
+        <li><a href="#party">PARTY</a></li>
+        <li><a href="#access">ACCESS</a></li>
+        <li><a href="#reserve">RESERVE</a></li>
+        <!-- Instagramリンクを変更する場合はhrefを編集してください -->
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">INSTAGRAM</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero__media" aria-hidden="true">
+        <!-- 画像はindex.htmlと同じ階層に置いてください。ファイル名を変える場合はsrcを編集してください。 -->
+        <img class="hero__image hero__image--one" src="hero-1.jpg" alt="">
+        <img class="hero__image hero__image--two" src="hero-2.jpg" alt="">
+      </div>
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <p class="hero__small">Shimokitazawa Cafe Dining</p>
+        <h1>&amp;ROLL</h1>
+        <p class="hero__copy">下北沢の夜に、<br>少しだけ隠れる。</p>
+        <p class="hero__sub">A hidden cafe dining in Shimokitazawa.</p>
+      </div>
+      <a class="hero__scroll" href="#about">SCROLL</a>
+    </section>
+
+    <section class="text-motion" aria-label="&ROLLの世界観を表すスクロールテキスト">
+      <div class="text-motion__sticky">
+        <div class="text-motion__grain" aria-hidden="true"></div>
+
+        <div class="motion-list">
+          <p class="motion-word" data-motion-item>Hidden</p>
+          <p class="motion-word motion-word--soft" data-motion-item>Dining</p>
+          <p class="motion-word motion-word--quiet" data-motion-item>Shimokita</p>
+          <p class="motion-caption" data-motion-item>A hidden cafe dining in Shimokitazawa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--intro stack-section reveal" id="about">
+      <div class="section__number">01</div>
+      <div class="section__body">
+        <p class="section__label">ABOUT</p>
+        <h2>路地の奥にある、<br>静かなカフェダイニング。</h2>
+        <p class="lead">
+          下北沢の路地に佇む、カフェダイニング&amp;ROLL。
+          昼はランチやカフェとして、夜は料理とお酒を楽しめるダイニングとして。
+          ソファ席や個室もあり、デート、女子会、誕生日、貸切パーティーまで利用できます。
+        </p>
+      </div>
+    </section>
+
+    <section class="section stack-section reveal" id="eat-drink">
+      <div class="section__number">02</div>
+      <div class="section__body">
+        <p class="section__label">EAT &amp; DRINK</p>
+        <h2 class="split-copy">
+          <span>昼は軽く、</span>
+          <span>夜はゆっくり。</span>
+        </h2>
+        <div class="restaurant-menu">
+          <div class="menu-tabs" role="tablist" aria-label="メニューカテゴリー">
+            <button class="menu-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="course-panel" id="course-tab" data-menu-tab="course">COURSE</button>
+            <button class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="food-panel" id="food-tab" data-menu-tab="food">FOOD</button>
+            <button class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="drink-panel" id="drink-tab" data-menu-tab="drink">DRINK</button>
+            <button class="menu-tab" type="button" role="tab" aria-selected="false" aria-controls="lunch-panel" id="lunch-tab" data-menu-tab="lunch">LUNCH</button>
+          </div>
+
+          <div class="menu-panel is-active" id="course-panel" role="tabpanel" aria-labelledby="course-tab" data-menu-panel="course">
+            <div class="menu-grid course-grid">
+              <article class="course-card" tabindex="0" data-course-id="lunch-message">
+                <figure class="course-card__photo">
+                  <img src="course-lunch-message.jpg" alt="平日ランチ限定 メッセージプレート付きランチセット">
+                </figure>
+                <div class="course-card__body">
+                  <p class="course-card__label">Weekday Lunch</p>
+                  <h3>平日ランチ限定<br>メッセージプレート付きランチセット</h3>
+                  <p class="course-card__meta">2,200円(税込) / 3品 / 2名限定</p>
+                  <p class="course-card__text">乾杯スパークリングワイン、選べるランチプレート、メッセージプレートが付いた平日ランチ限定のお祝いセット。</p>
+                  <button class="course-detail-button" type="button" data-course-id="lunch-message">DETAIL</button>
+                </div>
+              </article>
+
+              <article class="course-card" tabindex="0" data-course-id="anniversary">
+                <figure class="course-card__photo">
+                  <img src="course-anniversary.jpg" alt="Anniversaryコース">
+                </figure>
+                <div class="course-card__body">
+                  <p class="course-card__label">Anniversary</p>
+                  <h3>Anniversaryコース</h3>
+                  <p class="course-card__meta">3,580円(税込) / 7品 / 2〜14名</p>
+                  <p class="course-card__text">メッセージプレート、乾杯ドリンク、選べるタパス、選べるメインを含む記念日向けコース。</p>
+                  <button class="course-detail-button" type="button" data-course-id="anniversary">DETAIL</button>
+                </div>
+              </article>
+
+              <article class="course-card" tabindex="0" data-course-id="casual-drink">
+                <figure class="course-card__photo">
+                  <img src="course-casual-drink.jpg" alt="平日限定 3時間飲み放題カジュアルコース">
+                </figure>
+                <div class="course-card__body">
+                  <p class="course-card__label">Weekday Drink</p>
+                  <h3>平日限定<br>3時間飲み放題カジュアルコース</h3>
+                  <p class="course-card__meta">3,000円(税込) / 3品 / 2〜14名</p>
+                  <p class="course-card__text">3時間飲み放題に、7種類から2種類選べるタパスが付いた平日限定のカジュアルコース。</p>
+                  <button class="course-detail-button" type="button" data-course-id="casual-drink">DETAIL</button>
+                </div>
+              </article>
+
+              <article class="course-card" tabindex="0" data-course-id="roastbeef">
+                <figure class="course-card__photo">
+                  <img src="course-roastbeef.jpg" alt="大人気ローストビーフコース">
+                </figure>
+                <div class="course-card__body">
+                  <p class="course-card__label">Roast Beef</p>
+                  <h3>大人気ローストビーフコース</h3>
+                  <p class="course-card__meta">2,580円(税込) / 6品 / 2〜14名</p>
+                  <p class="course-card__text">人気No.1のローストビーフと、ピザ・リゾット・パスタから選べるメインを含むコース。</p>
+                  <button class="course-detail-button" type="button" data-course-id="roastbeef">DETAIL</button>
+                </div>
+              </article>
+
+              <article class="course-card" tabindex="0" data-course-id="sparerib">
+                <figure class="course-card__photo">
+                  <img src="course-sparerib.jpg" alt="BBQスペアリブコース">
+                </figure>
+                <div class="course-card__body">
+                  <p class="course-card__label">BBQ Sparerib</p>
+                  <h3>BBQスペアリブコース</h3>
+                  <p class="course-card__meta">3,580円(税込) / 7品 / 2〜14名</p>
+                  <p class="course-card__text">BBQスペアリブに加え、タパス・ピザ・メインを選べる大満足コース。</p>
+                  <button class="course-detail-button" type="button" data-course-id="sparerib">DETAIL</button>
+                </div>
+              </article>
+
+              <article class="course-card" tabindex="0" data-course-id="drinkfree">
+                <figure class="course-card__photo">
+                  <img src="course-drinkfree.jpg" alt="40種以上の2時間単品飲み放題">
+                </figure>
+                <div class="course-card__body">
+                  <p class="course-card__label">Free Drink</p>
+                  <h3>40種以上の<br>2時間単品飲み放題</h3>
+                  <p class="course-card__meta">1,500円(税込) / 飲み放題あり / 2〜14名</p>
+                  <p class="course-card__text">40種類以上のドリンクを2時間楽しめる単品飲み放題プラン。</p>
+                  <button class="course-detail-button" type="button" data-course-id="drinkfree">DETAIL</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="menu-panel" id="food-panel" role="tabpanel" aria-labelledby="food-tab" data-menu-panel="food" hidden>
+  <div class="food-menu">
+    <section class="food-category">
+      <h3>クロックカレー</h3>
+      <div class="food-list">
+        <article class="food-item">
+          <div><h4>クロックカレー王道トッピング</h4></div>
+          <p>1,800円(税込)</p>
+        </article>
+        <article class="food-item">
+          <div><h4>クロックカレー下北トッピング</h4></div>
+          <p>1,700円(税込)</p>
+        </article>
+        <article class="food-item">
+          <div><h4>クロックカレープレーン</h4></div>
+          <p>1,300円(税込)</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>カレートッピング</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>＋温玉 / ＋ベーコン</h4></div><p>各100円(税込)</p></article>
+        <article class="food-item"><div><h4>＋チーズ / ＋ハラペーニョ / ＋ピクルス</h4></div><p>各200円(税込)</p></article>
+        <article class="food-item"><div><h4>＋アボカド / ＋ポテトサラダ</h4></div><p>各200円(税込)</p></article>
+        <article class="food-item"><div><h4>＋キャベツラペ / ＋トマト</h4></div><p>各100円(税込)</p></article>
+        <article class="food-item"><div><h4>＋キノコソテー</h4></div><p>200円(税込)</p></article>
+        <article class="food-item"><div><h4>＋オムレツ / ＋生ハム / ＋ヤングコーン</h4></div><p>各300円(税込)</p></article>
+        <article class="food-item"><div><h4>ライス大盛り</h4></div><p>100円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>ディナープレート</h3>
+      <div class="food-list">
+        <article class="food-item">
+          <div>
+            <h4>特製ローストビーフプレート</h4>
+            <span>Roast Beefは&amp;ROLLの看板メニュー！</span>
+          </div>
+          <p>1,380円(税込)</p>
+        </article>
+        <article class="food-item">
+          <div><h4>チキンプレート</h4></div>
+          <p>1,380円(税込)</p>
+        </article>
+        <article class="food-item"><div><h4>＋温玉トッピング</h4></div><p>100円(税込)</p></article>
+        <article class="food-item"><div><h4>＋チーズトッピング</h4></div><p>200円(税込)</p></article>
+        <article class="food-item"><div><h4>＋ハラペーニョトッピング</h4></div><p>200円(税込)</p></article>
+        <article class="food-item"><div><h4>＋サーモンカルパッチョトッピング</h4></div><p>300円(税込)</p></article>
+        <article class="food-item"><div><h4>ライス大盛り</h4></div><p>100円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>期間限定</h3>
+      <div class="food-list">
+        <article class="food-item">
+          <div>
+            <h4>牛ハラミのステーキ</h4>
+            <span>じっくりとオーブンで焼き上げた柔らかハラミステーキに、自家製ソースやお好みの薬味で。</span>
+          </div>
+          <p>1,280円(税込)</p>
+        </article>
+        <article class="food-item">
+          <div>
+            <h4>トマトカルボナーラリゾット</h4>
+            <span>トマトとチーズの相性抜群。</span>
+          </div>
+          <p>1,180円(税込)</p>
+        </article>
+        <article class="food-item">
+          <div><h4>イチジクのクリームチーズ</h4></div>
+          <p>580円(税込)</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Tapas おつまみ</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>&amp;ROLL一番人気！自家製ローストビーフ</h4></div><p>980円(税込)</p></article>
+        <article class="food-item"><div><h4>本日の前菜4種盛り合わせ(2人前)</h4><span>サーモン・ポテサラ・ピクルス・クリチー。+650円で一人前の追加可能。</span></div><p>1,280円(税込)</p></article>
+        <article class="food-item"><div><h4>自家製ピクルス</h4><span>Pickles</span></div><p>450円(税込)</p></article>
+        <article class="food-item"><div><h4>オリーブ</h4><span>Olive</span></div><p>450円(税込)</p></article>
+        <article class="food-item"><div><h4>カリカリチーズのポテトサラダ</h4><span>Potato Salad with Crispy Cheese</span></div><p>480円(税込)</p></article>
+        <article class="food-item"><div><h4>ミックスナッツ</h4><span>Mixed Nuts</span></div><p>450円(税込)</p></article>
+        <article class="food-item"><div><h4>フライドポテト</h4><span>Fried Potato</span></div><p>680円(税込)</p></article>
+        <article class="food-item"><div><h4>スイートチリポテト</h4><span>Sweet Chili Potatoes</span></div><p>750円(税込)</p></article>
+        <article class="food-item"><div><h4>&amp;ROLLのふわふわオムレツ</h4><span>ソースをお選びください：トリュフ香るキノコクリームソース / 自家製ミートソース</span></div><p>880円(税込)</p></article>
+        <article class="food-item"><div><h4>甘えびとアボカドのタルタル</h4><span>Shrimp and Avocado Tartare</span></div><p>880円(税込)</p></article>
+        <article class="food-item"><div><h4>サーモンのカルパッチョ ～ヴェネグレットソース～</h4><span>Vinaigrette Salmon Carpaccio</span></div><p>980円(税込)</p></article>
+        <article class="food-item"><div><h4>チーズの盛り合わせ</h4><span>Assorted Cheese</span></div><p>980円(税込)</p></article>
+        <article class="food-item"><div><h4>生ハムとサラミ</h4><span>Raw Ham and Salami</span></div><p>980円(税込)</p></article>
+        <article class="food-item"><div><h4>エビとヤングコーンのアヒージョ</h4><span>Shrimps and Young Corn Ajillo / バケット追加可</span></div><p>880円(税込)</p></article>
+        <article class="food-item"><div><h4>ホタテとキノコのアヒージョ</h4><span>Japanese Scallops and Mushrooms Ajillo / バケット追加可</span></div><p>880円(税込)</p></article>
+        <article class="food-item"><div><h4>バケット</h4><span>Bucket</span></div><p>100円(税込)</p></article>
+        <article class="food-item"><div><h4>ガーリックトースト</h4><span>Garlic Toast</span></div><p>150円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Salad サラダ</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>ベーコンとキノコのシーザーサラダ 温玉のせ</h4><span>Caesar Salad Mushrooms and Slow-Boiled Egg</span></div><p>780円(税込)</p></article>
+        <article class="food-item"><div><h4>生ハムのミックスサラダ</h4><span>Raw Ham Mixed Salad</span></div><p>780円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Pizza ピッツァ</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>マルゲリータ</h4><span>トマトソース / モッツァレラ / バジル</span></div><p>980円(税込)</p></article>
+        <article class="food-item"><div><h4>クアトロフォルマッジオ ～4種のチーズ～ はちみつ添え</h4><span>ゴルゴンゾーラ / カマンベール / モッツァレラ / グラナパダーナ</span></div><p>1,180円(税込)</p></article>
+        <article class="food-item"><div><h4>ビスマルク</h4><span>ベーコン / ほうれん草 / タマゴ / モッツァレラ / クリームソース</span></div><p>1,180円(税込)</p></article>
+        <article class="food-item"><div><h4>カプリチョーザ</h4><span>サラミ / キノコ / モッツァレラ / トマトソース</span></div><p>1,280円(税込)</p></article>
+        <article class="food-item"><div><h4>プロシュート</h4><span>生ハム / アボカド / モッツァレラ / クリームソース</span></div><p>1,280円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Pasta パスタ</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>渡り蟹とほうれん草のトマトクリーム</h4><span>Tomato Cream Pasta with Crabs and Spinaches</span></div><p>1,480円(税込)</p></article>
+        <article class="food-item"><div><h4>からすみとイワシのペペロンチーノ</h4><span>Peperoncino with Dried Mullet Roe and Sardine</span></div><p>1,380円(税込)</p></article>
+        <article class="food-item"><div><h4>パスタ大盛り</h4></div><p>150円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Paella &amp; Risotto</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>海の幸のごちそうパエリア（2人前）</h4><span>カニ・エビ・ホタテ・ムール貝・アサリ。ご提供まで少々お時間がかかります。</span></div><p>1,980円(税込)</p></article>
+        <article class="food-item"><div><h4>ゴルゴンゾーラリゾット</h4><span>Gorgonzola Risotto</span></div><p>1,080円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>追加メニュー</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>ライス</h4></div><p>300円(税込)</p></article>
+        <article class="food-item"><div><h4>クラッカー4枚</h4></div><p>100円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Sweets デザート</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>濃厚ガトーショコラ</h4><span>Gateau Chocolat</span></div><p>650円(税込)</p></article>
+        <article class="food-item"><div><h4>黒ごまのベイクドチーズケーキ</h4><span>Baked Cheese Cake of Black Sesame Seeds</span></div><p>580円(税込)</p></article>
+        <article class="food-item"><div><h4>アールグレイのシフォンケーキ</h4><span>Earl Grey Chiffon Cake</span></div><p>580円(税込)</p></article>
+        <article class="food-item"><div><h4>バニラアイス</h4><span>Vanilla Ice Cream</span></div><p>500円(税込)</p></article>
+        <article class="food-item"><div><h4>とちおとめアイス</h4><span>Strawberry Ice Cream</span></div><p>600円(税込)</p></article>
+        <article class="food-item"><div><h4>アフォガード</h4><span>Affogato</span></div><p>680円(税込)</p></article>
+        <article class="food-item"><div><h4>＋300ドリンクセット</h4><span>コーヒー、アイスティー、緑茶、ウーロン茶、ジャスミン茶、オレンジジュース、アップルジュース、コーラ、辛口ジンジャーエール</span></div><p>300円(税込)</p></article>
+        <article class="food-item"><div><h4>＋400ドリンクセット</h4><span>カフェラテ、自家製チャイ、ダージリンティー(Hot)、アールグレイ(Hot)</span></div><p>400円(税込)</p></article>
+      </div>
+    </section>
+  </div>
+</div>
+
+         <div class="menu-panel" id="drink-panel" role="tabpanel" aria-labelledby="drink-tab" data-menu-panel="drink" hidden>
+  <div class="food-menu drink-menu">
+    <section class="food-category">
+      <h3>期間限定ドリンク</h3>
+      <div class="food-list">
+        <article class="food-item">
+          <div>
+            <h4>抹茶ラテフロート</h4>
+            <span>ピスタチオアイスにはきな粉をトッピング。お好みで黒蜜をかけてお召し上がりください。</span>
+          </div>
+          <p>900円(税込)</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>フロートドリンク</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>空色クリームソーダ / メロンクリームソーダ / フレッシュパインスカッシュフロート</h4></div><p>各850円(税込)</p></article>
+        <article class="food-item"><div><h4>Mixベリーフロート / 夕焼けクリームソーダ</h4></div><p>各850円(税込)</p></article>
+        <article class="food-item"><div><h4>コーヒーフロート / コーラフロート</h4></div><p>各750円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>おすすめドリンク</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>はちみつシナモン / フレッシュパインハイボール / Mixベリーチョコ</h4></div><p>各780円(税込)</p></article>
+        <article class="food-item"><div><h4>カシス生オレンジ / カシス生グレープ / Mixベリーフランボワーズ / 生ファジーネーブル</h4></div><p>各800円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Beer &amp; Beer Cocktail</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>カールスバーグ 320ml / コロナ / ハイネケン / バドワイザー</h4><span>Danmark / Mexico / Netherlands / America</span></div><p>各800円(税込)</p></article>
+        <article class="food-item"><div><h4>ギネス</h4><span>Ireland</span></div><p>850円(税込)</p></article>
+        <article class="food-item"><div><h4>ライオンスタウト / ヒューガルデン</h4><span>Srilanka / Belgium</span></div><p>各1,000円(税込)</p></article>
+        <article class="food-item"><div><h4>クーパーズペールエール 緑</h4><span>Coopers Pale Ale</span></div><p>1,200円(税込)</p></article>
+        <article class="food-item"><div><h4>リンデマンス ピーチ</h4><span>Lindemans Peach / Belgium</span></div><p>1,100円(税込)</p></article>
+        <article class="food-item"><div><h4>リーフマンス チェリー</h4><span>Liefmans Cherry</span></div><p>1,200円(税込)</p></article>
+        <article class="food-item"><div><h4>新潟麦種ヨーロピアンケルシュ</h4><span>Japanese Craft Beer</span></div><p>1,200円(税込)</p></article>
+        <article class="food-item"><div><h4>富士 日本ビール有機農法ビール</h4><span>Japanese Craft Beer</span></div><p>1,250円(税込)</p></article>
+        <article class="food-item"><div><h4>常陸野ネスト・ペールエール</h4><span>Japanese Craft Beer</span></div><p>1,200円(税込)</p></article>
+        <article class="food-item"><div><h4>越後 プレミアムビール</h4><span>Japanese Craft Beer</span></div><p>1,000円(税込)</p></article>
+        <article class="food-item"><div><h4>東京 ブルース</h4></div><p>1,350円(税込)</p></article>
+        <article class="food-item"><div><h4>箕面 ピルスナー</h4></div><p>1,350円(税込)</p></article>
+        <article class="food-item"><div><h4>ノンアルコールビール</h4><span>オールフリー / ALL FREE</span></div><p>650円(税込)</p></article>
+        <article class="food-item"><div><h4>シャンディガフ</h4><span>Shandy Gaff</span></div><p>800円(税込)</p></article>
+        <article class="food-item"><div><h4>レッドアイ</h4><span>Red Eye</span></div><p>800円(税込)</p></article>
+        <article class="food-item"><div><h4>フルーツビア</h4><span>カシス・ピーチ・ライチ 各950円 / マンゴー・グァバ 各900円</span></div><p>-</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Spirits &amp; Liquor</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>ジン</h4><span>Gin</span></div><p>600円(税込)</p></article>
+        <article class="food-item"><div><h4>ウォッカ</h4><span>Vodka</span></div><p>600円(税込)</p></article>
+        <article class="food-item"><div><h4>ラム</h4><span>Rum</span></div><p>600円(税込)</p></article>
+        <article class="food-item"><div><h4>カシス</h4><span>Cassis</span></div><p>700円(税込)</p></article>
+        <article class="food-item"><div><h4>ペシェ</h4><span>Peche / 桃のリキュール</span></div><p>700円(税込)</p></article>
+        <article class="food-item"><div><h4>フランボワーズ</h4><span>Framboise / 木苺のリキュール</span></div><p>700円(税込)</p></article>
+        <article class="food-item"><div><h4>カンパリ / ボルスライチ</h4><span>Campari / Lychee</span></div><p>各700円(税込)</p></article>
+        <article class="food-item"><div><h4>マリブ / カルア</h4><span>Malibu / Kahlua</span></div><p>各700円(税込)</p></article>
+        <article class="food-item"><div><h4>テキーラ サウザブルー</h4><span>サウザシルバー 700円</span></div><p>660円(税込)</p></article>
+        <article class="food-item"><div><h4>ヨーグルト</h4><span>Yogurt</span></div><p>750円(税込)</p></article>
+        <article class="food-item"><div><h4>アマレット / ミスティア</h4><span>Amaretto / Mystia</span></div><p>各750円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>カクテル割り材</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>ソーダ / トニックウォーター / コーラ / 辛口ジンジャーエール</h4><span>Soda / Tonic Water / Coca-Cola / Spicy Ginger Ale</span></div><p>各+100円(税込)</p></article>
+        <article class="food-item"><div><h4>オレンジ / グレープフルーツ / アップル / ウーロン茶</h4><span>Orange / Grapefruit / Apple / Oolong Tea</span></div><p>各+100円(税込)</p></article>
+        <article class="food-item"><div><h4>グアバ / クランベリー / トマト / ミルク / マンゴー</h4><span>Guava / Cranberry / Tomato / Milk / Mango</span></div><p>各+150円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Wine Base</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>オペレーター</h4></div><p>650円(税込)</p></article>
+        <article class="food-item"><div><h4>キール</h4><span>白ワイン × カシス</span></div><p>700円(税込)</p></article>
+        <article class="food-item"><div><h4>キティー</h4><span>赤ワイン × 辛口ジンジャーエール</span></div><p>650円(税込)</p></article>
+        <article class="food-item"><div><h4>ミモザ</h4><span>スパークリングワイン × オレンジ</span></div><p>650円(税込)</p></article>
+        <article class="food-item"><div><h4>キールロワイヤル</h4><span>スパークリングワイン × カシス</span></div><p>750円(税込)</p></article>
+        <article class="food-item"><div><h4>マンゴーベリーニ</h4><span>スパークリングワイン × マンゴー</span></div><p>700円(税込)</p></article>
+        <article class="food-item"><div><h4>ミスティアロワイヤル</h4><span>スパークリング × マスカット</span></div><p>780円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Wine</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>グラスワイン</h4><span>ロリマー赤 / ロリマー白 各600円、ファンティーニ赤 700円、ラロスカ 650円</span></div><p>-</p></article>
+        <article class="food-item"><div><h4>デキャンタ赤 / 白</h4></div><p>2,800円(税込)</p></article>
+        <article class="food-item"><div><h4>スパークリングワイン</h4></div><p>650円(税込)</p></article>
+        <article class="food-item"><div><h4>ロリマー赤 / 白 / ルネラフランス</h4><span>ラロスカ 3,000円</span></div><p>各3,300円(税込)</p></article>
+        <article class="food-item"><div><h4>ファンティーニ赤 / オノロベラ赤 / ランブルスコ</h4></div><p>各4,000円(税込)</p></article>
+        <article class="food-item"><div><h4>タガーロ赤 / ジャコモ白 / 甲州ヴェルディーニョ白</h4></div><p>各4,500円(税込)</p></article>
+        <article class="food-item"><div><h4>ライン39赤</h4></div><p>6,000円(税込)</p></article>
+        <article class="food-item"><div><h4>スパークリングワイン ボトル</h4></div><p>3,000円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Whiskey</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>ウィスキーは常時10種類以上をご用意</h4><span>アーリータイムス600円 / IWハーパー650円 / フォアローゼス650円 / ワイルドターキー800円 / メーカーズマーク800円 / グレンフェディック950円 / マッカラン1300円 / ジャックダニエル700円 / ジョニーウォーカー赤750円 / 黒900円 / シーバスリーガル900円 / ボウモア950円 / ラフロイグ1000円 / クライヌリシュ1100円 ほか</span></div><p>-</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Classics</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>梅酒ロック / 梅酒ソーダ</h4><span>Plum Wine</span></div><p>600円 / 650円(税込)</p></article>
+        <article class="food-item"><div><h4>ウーロンハイ</h4><span>Oolong Tea High</span></div><p>750円(税込)</p></article>
+        <article class="food-item"><div><h4>レモンサワー</h4><span>Lemon Sour</span></div><p>800円(税込)</p></article>
+        <article class="food-item"><div><h4>グレープフルーツサワー</h4><span>Grapefruit Sour</span></div><p>800円(税込)</p></article>
+        <article class="food-item"><div><h4>ジャスミンハイ</h4><span>Jasmine Tea High</span></div><p>750円(税込)</p></article>
+        <article class="food-item"><div><h4>紅茶ハイ</h4><span>Tea High</span></div><p>750円(税込)</p></article>
+        <article class="food-item"><div><h4>グァバサワー</h4><span>Guava Sour</span></div><p>800円(税込)</p></article>
+        <article class="food-item"><div><h4>ハイボール</h4><span>Highball</span></div><p>800円(税込)</p></article>
+        <article class="food-item"><div><h4>ジンジャーハイボール</h4><span>Ginger Highball</span></div><p>800円(税込)</p></article>
+        <article class="food-item"><div><h4>コークハイボール</h4><span>Coke Highball</span></div><p>800円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Non-Alcohol Cocktail</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>ピーチグァバソーダ</h4><span>Peach Guava Soda</span></div><p>750円(税込)</p></article>
+        <article class="food-item"><div><h4>マンゴーココナッツソーダ</h4><span>Mango Coconut Soda</span></div><p>750円(税込)</p></article>
+        <article class="food-item"><div><h4>アップルライムスカッシュ</h4><span>Apple Lime Squash</span></div><p>750円(税込)</p></article>
+        <article class="food-item"><div><h4>クランベリーレモンスカッシュ</h4><span>Cranberry Lemon Squash</span></div><p>750円(税込)</p></article>
+        <article class="food-item"><div><h4>ライチグレープフルーツソーダ</h4><span>Lychee Grapefruit Soda</span></div><p>750円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Hot Tea</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>アールグレイスペシャル</h4><span>ティーポットでお出しします。</span></div><p>650円(税込)</p></article>
+        <article class="food-item"><div><h4>ダージリンティー</h4><span>ティーポットでお出しします。</span></div><p>650円(税込)</p></article>
+        <article class="food-item"><div><h4>マスカットワインティー</h4><span>ティーポットでお出しします。</span></div><p>750円(税込)</p></article>
+        <article class="food-item"><div><h4>ローズヒップピーチティー</h4><span>ティーポットでお出しします。ノンカフェイン。</span></div><p>750円(税込)</p></article>
+        <article class="food-item"><div><h4>ハニーブッシュの彩りハーブ</h4><span>ティーポットでお出しします。ノンカフェイン。</span></div><p>750円(税込)</p></article>
+        <article class="food-item"><div><h4>ブルーエルダーフラワー</h4><span>ティーポットでお出しします。ノンカフェイン。</span></div><p>750円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Soft Drink</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>コーヒー（I/H）</h4><span>Coffee</span></div><p>650円(税込)</p></article>
+        <article class="food-item"><div><h4>カフェラテ（I/H）/ カフェモカ（I/H）</h4><span>Cafe Latte / Cafe Mocha</span></div><p>700円 / 750円(税込)</p></article>
+        <article class="food-item"><div><h4>シナモンカプチーノ(HOT) / 自家製チャイ(I/H)</h4><span>Cinnamon Cappuccino / Homemade Chai</span></div><p>750円 / 700円(税込)</p></article>
+        <article class="food-item"><div><h4>ウーロン茶 / 緑茶 / ジャスミン茶 / 無糖紅茶 / オレンジ / アップル</h4><span>Oolong Tea / Green Tea / Jasmine Tea / Ice Tea / Orange Juice / Apple Juice</span></div><p>各650円(税込)</p></article>
+        <article class="food-item"><div><h4>グレープフルーツジュース / マンゴージュース</h4></div><p>650円 / 680円(税込)</p></article>
+        <article class="food-item"><div><h4>グァバジュース / クランベリージュース / トマトジュース</h4></div><p>各680円(税込)</p></article>
+        <article class="food-item"><div><h4>コーラ / 辛口ジンジャーエール / トニックウォーター</h4><span>レモン or ライムをお選びいただけます。</span></div><p>各650円(税込)</p></article>
+        <article class="food-item"><div><h4>バナナシェイク アイスクリーム付き</h4><span>Banana Shake</span></div><p>850円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>ショット</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>サウザシルバー / イエーガーマイスター</h4></div><p>各600円(税込)</p></article>
+      </div>
+    </section>
+  </div>
+</div>
+
+          <div class="menu-panel" id="lunch-panel" role="tabpanel" aria-labelledby="lunch-tab" data-menu-panel="lunch" hidden>
+  <div class="food-menu lunch-menu">
+    <section class="food-category">
+      <h3>Lunch ランチ</h3>
+      <div class="food-list">
+        <article class="food-item">
+          <div>
+            <h4>札幌の老舗クロックカレー</h4>
+            <span>※オムレツ無し 1,300円(税込)。カレーEAST百名店2024に選ばれた札幌の老舗カレー店「クロック」から直送。たっぷりの野菜とフルーツをピューレ状に煮込み、コクと深みを求めたカレーです。本家No.1トッピングのオムレツと一緒にどうぞ！ドリンク付き。</span>
+          </div>
+          <p>1,600円(税込)</p>
+        </article>
+
+        <article class="food-item">
+          <div>
+            <h4>特製ローストビーフ ～自家製あめ色玉ネギの和風ソース～</h4>
+            <span>&amp;ROLL名物！自家製あめ色玉ねぎの和風ソースが決め手の看板メニュー！ドリンク付き。</span>
+          </div>
+          <p>1,200円(税込)</p>
+        </article>
+
+        <article class="food-item">
+          <div>
+            <h4>タコライス</h4>
+            <span>牛肉たっぷり。コトコト煮込んだオリジナルタコミートと温玉の相性抜群！ボリューム満点！ドリンク付き。</span>
+          </div>
+          <p>1,200円(税込)</p>
+        </article>
+
+        <article class="food-item">
+          <div>
+            <h4>ふわふわオムレツ 自家製ミートソース</h4>
+            <span>ディナータイムに人気の&amp;ROLLのふわふわオムレツがランチタイムでも！バケット付き。ライスに変更可能です。</span>
+          </div>
+          <p>1,200円(税込)</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>Lunch Topping</h3>
+      <div class="food-list">
+        <article class="food-item"><div><h4>＋温玉トッピング</h4></div><p>100円(税込)</p></article>
+        <article class="food-item"><div><h4>＋チーズトッピング</h4></div><p>200円(税込)</p></article>
+        <article class="food-item"><div><h4>＋ベーコントッピング</h4></div><p>200円(税込)</p></article>
+        <article class="food-item"><div><h4>＋ハラペーニョトッピング</h4></div><p>200円(税込)</p></article>
+        <article class="food-item"><div><h4>＋キノコソテートッピング</h4></div><p>200円(税込)</p></article>
+        <article class="food-item"><div><h4>ライス大盛り</h4></div><p>100円(税込)</p></article>
+      </div>
+    </section>
+
+    <section class="food-category">
+      <h3>備考</h3>
+      <div class="food-list">
+        <article class="food-item">
+          <div>
+            <h4>全てのランチメニューにミニドリンク付き</h4>
+            <span>＋300円で、アルコールやノンアルコールカクテル、カフェラテ等に変更可能です。</span>
+          </div>
+          <p>-</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>
+    </section>
+<section class="section stack-section" id="coupon">
+  <div class="section__number">03</div>
+  <div class="section__body">
+    <p class="section__label">COUPON</p>
+    <h2>使えるクーポンを、<br>来店前に。</h2>
+    <p class="lead">
+      ご利用条件をご確認のうえ、予約時または来店時にクーポン画面をご提示ください。
+    </p>
+
+    <div class="coupon-grid">
+      <article class="coupon-card">
+        <p class="coupon-card__label">PRIVATE PARTY</p>
+        <h3>幹事様1名無料の貸切クーポン！</h3>
+        <dl>
+          <div><dt>提示条件</dt><dd>予約時</dd></div>
+          <div><dt>利用条件</dt><dd>他券・サービス併用不可、要予約、コース予約のみ、貸切利用のみ</dd></div>
+        </dl>
+        <a class="coupon-card__button" href="coupon.html?coupon=private-party">詳細を見る</a>
+      </article>
+
+      <article class="coupon-card">
+        <p class="coupon-card__label">NIGHT CAFE</p>
+        <h3>夜カフェ歓迎クーポン♪「季節のケーキ＋コーヒー/紅茶set」1,100円→900円</h3>
+        <dl>
+          <div><dt>提示条件</dt><dd>予約時 / 21時以降限定</dd></div>
+          <div><dt>利用条件</dt><dd>21時以降限定</dd></div>
+        </dl>
+        <a class="coupon-card__button" href="coupon.html?coupon=night-cafe">詳細を見る</a>
+      </article>
+
+      <article class="coupon-card">
+        <p class="coupon-card__label">MESSAGE PLATE</p>
+        <h3>メッセージプレート通常1,540円→0円に！</h3>
+        <dl>
+          <div><dt>提示条件</dt><dd>予約時＆会計時 / 口コミ投稿完了画面の提示</dd></div>
+          <div><dt>利用条件</dt><dd>Google MAPにて写真付きで投稿必須、他券・サービス併用不可、1組1回1枚、2名様以上、要予約</dd></div>
+        </dl>
+        <a class="coupon-card__button" href="coupon.html?coupon=google-review">詳細を見る</a>
+      </article>
+
+      <article class="coupon-card">
+        <p class="coupon-card__label">ANNIVERSARY</p>
+        <h3>コースご利用のお客様限定！メッセージプレート通常1,540円→1,000円に</h3>
+        <dl>
+          <div><dt>提示条件</dt><dd>予約時</dd></div>
+          <div><dt>利用条件</dt><dd>他券・サービス併用不可、2名様以上、お食事のみのコース利用時に限り、1組1回1枚、ランチ不可</dd></div>
+        </dl>
+        <a class="coupon-card__button" href="coupon.html?coupon=anniversary-plate">詳細を見る</a>
+      </article>
+
+      <article class="coupon-card">
+        <p class="coupon-card__label">FREE DRINK</p>
+        <h3>コース料理ご予約で飲み放題2h 1,500円→1,200円 ※Anniversaryコースは1,000円</h3>
+        <dl>
+          <div><dt>提示条件</dt><dd>予約時</dd></div>
+          <div><dt>利用条件</dt><dd>コースご注文の方、要予約、ランチ不可</dd></div>
+        </dl>
+        <a class="coupon-card__button" href="coupon.html?coupon=drink-discount">詳細を見る</a>
+      </article>
+
+      <article class="coupon-card">
+        <p class="coupon-card__label">FLOAT DRINK</p>
+        <h3>選べる5種のフロートドリンク♪通常850円→500円に割引！</h3>
+        <dl>
+          <div><dt>提示条件</dt><dd>予約時</dd></div>
+          <div><dt>利用条件</dt><dd>コースご注文の方、要予約、ランチ不可</dd></div>
+        </dl>
+        <a class="coupon-card__button" href="coupon.html?coupon=float-discount">詳細を見る</a>
+      </article>
+
+      <article class="coupon-card">
+        <p class="coupon-card__label">MEAT DISH</p>
+        <h3>特製ローストビーフ / BBQスペアリブ通常980円→500円に割引♪</h3>
+        <dl>
+          <div><dt>提示条件</dt><dd>予約時</dd></div>
+          <div><dt>利用条件</dt><dd>コース利用のみ</dd></div>
+        </dl>
+        <a class="coupon-card__button" href="coupon.html?coupon=meat-discount">詳細を見る</a>
+      </article>
+    </div>
+  </div>
+</section>
+    <section class="section stack-section reveal" id="scene">
+      <div class="section__number">03</div>
+      <div class="section__body">
+        <p class="section__label">SCENE</p>
+        <h2>いくつもの夜に、<br>ちょうどいい距離感。</h2>
+        <div class="scene-grid">
+          <span>Date / デート</span>
+          <span>Birthday / 誕生日</span>
+          <span>Girls' Night / 女子会</span>
+          <span>Cafe / カフェ</span>
+          <span>Dinner / ディナー</span>
+          <span>Private Party / 貸切パーティー</span>
+          <span>After Party / 二次会</span>
+          <span>Group Dinner / 飲み会</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section party stack-section reveal" id="party">
+      <div class="section__number">04</div>
+      <div class="section__body">
+        <p class="section__label">PARTY / PRIVATE DINING</p>
+        <h2>小さな集まりも、<br>貸切の夜も。</h2>
+        <p class="lead">
+          15名から貸切可能。最大50名までのパーティーに対応。
+          80インチ大型スクリーンを備え、歓送迎会、誕生日、結婚式二次会、推し会などにも利用できます。
+        </p>
+        <dl class="detail-list">
+          <div><dt>PRIVATE</dt><dd>15名〜貸切可能</dd></div>
+          <div><dt>CAPACITY</dt><dd>最大50名</dd></div>
+          <div><dt>SEATS</dt><dd>総席数28席</dd></div>
+          <div><dt>EQUIPMENT</dt><dd>個室 / ソファ席 / 80インチ大型スクリーン</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section access stack-section reveal" id="access">
+      <div class="section__number">05</div>
+      <div class="section__body">
+        <p class="section__label">ACCESS</p>
+        <h2>下北沢駅から、<br>少しだけ奥へ。</h2>
+        <dl class="access-list">
+          <!-- 店名・住所・電話番号を変更する場合はここを編集してください -->
+          <div>
+            <dt>店名</dt>
+            <dd>シモキタザワ カクレガ カフェダイニング &amp;ROLL（アンドロール）</dd>
+          </div>
+          <div>
+            <dt>住所</dt>
+            <dd>東京都世田谷区北沢2-19-17 サワダヤビル3F-B</dd>
+          </div>
+          <div>
+            <dt>アクセス</dt>
+            <dd>下北沢駅南口 徒歩2分<br>下北沢駅東口 徒歩5分</dd>
+          </div>
+          <div>
+            <dt>電話番号</dt>
+            <dd><a href="tel:0364508630">03-6450-8630</a></dd>
+          </div>
+          <div>
+            <dt>営業時間</dt>
+            <dd>11:30〜23:00<br>料理L.O. 22:00<br>ドリンクL.O. 22:30</dd>
+          </div>
+          <div>
+            <dt>定休日</dt>
+            <dd>元日のみ定休日</dd>
+          </div>
+        </dl>
+        <div class="map-space">
+  <!-- 地図を変更する場合は、下のsrc内の住所を変更してください -->
+  <iframe
+    title="&ROLL Google Map"
+    src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E5%8C%97%E6%B2%A22-19-17%20%E3%82%B5%E3%83%AF%E3%83%80%E3%83%A4%E3%83%93%E3%83%AB3F-B&output=embed"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen>
+  </iframe>
+</div>
+      </div>
+    </section>
+
+    <section class="reserve stack-section reveal" id="reserve">
+  <p class="section__label">RESERVE</p>
+  <h2>ご予約はWebまたはお電話にて。</h2>
+  <p>
+    貸切やパーティー利用もお気軽にご相談ください。
+  </p>
+
+  <div class="button-row">
+    <a class="line-button" href="reserve.html">RESERVE / 予約する</a>
+    <a class="line-button" href="coupon.html">COUPON / クーポン詳細を見る</a>
+    <a class="line-button" href="reserve.html">RESERVE / 予約する</a>
+  </div>
+</section>
+  <!-- 予約リンクを変更する場合はhrefを編集してください -->
+  <a class="line-button" href="reserve.html">RESERVE / 予約する</a>
+
+  <!-- クーポン詳細ページへのリンク -->
+  <a class="line-button" href="coupon.html">COUPON / クーポン詳細を見る</a>
+
+  <!-- 電話番号を変更する場合はhrefと表示文言を編集してください -->
+  <a class="line-button" href="reserve.html">RESERVE / 予約する</a>
+</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>&amp;ROLL</strong>
+      <span>Shimokitazawa Cafe Dining</span>
+    </div>
+    <ul>
+      <!-- Instagramリンクを変更する場合はhrefを編集してください -->
+      <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="#access">Contact</a></li>
+      <li><a href="#reserve">Reserve</a></li>
+      <li><a href="#access">Access</a></li>
+    </ul>
+    <small>© &amp;ROLL</small>
+  </footer>
+
+<a class="fixed-reserve" href="reserve.html">RESERVE / 予約する</a>
+
+  <!-- 予約リンクを変更する場合はhrefを編集してください -->
+ <a class="line-button" href="reserve.html">RESERVE / 予約する</a>
+  <div class="course-modal" id="courseModal" aria-hidden="true">
+    <div class="course-modal__backdrop" data-course-modal-close></div>
+    <article class="course-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+      <button class="course-modal__close" type="button" aria-label="コース詳細を閉じる" data-course-modal-close>CLOSE</button>
+      <figure class="course-modal__photo">
+        <img src="" alt="" id="courseModalImage">
+      </figure>
+      <div class="course-modal__content">
+        <p class="course-modal__label" id="courseModalLabel">COURSE</p>
+        <h2 id="courseModalTitle"></h2>
+        <p class="course-modal__meta" id="courseModalMeta"></p>
+        <p class="course-modal__description" id="courseModalDescription"></p>
+        <div class="course-modal__sections" id="courseModalSections"></div>
+        <!-- 予約リンクを変更する場合はhrefを編集してください -->
+        <a class="line-button" href="reserve.html">RESERVE / 予約する</a>
+      </div>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+
+<script>
+  // MENUタブが動かない時のための保険コードです
+  document.addEventListener("DOMContentLoaded", function () {
+    const tabButtons = document.querySelectorAll("[data-menu-tab]");
+    const tabPanels = document.querySelectorAll("[data-menu-panel]");
+
+    tabButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        const targetName = button.dataset.menuTab;
+
+        tabButtons.forEach(function (tab) {
+          const isActive = tab.dataset.menuTab === targetName;
+          tab.classList.toggle("is-active", isActive);
+          tab.setAttribute("aria-selected", isActive);
+        });
+
+        tabPanels.forEach(function (panel) {
+          const isActive = panel.dataset.menuPanel === targetName;
+          panel.classList.toggle("is-active", isActive);
+          panel.hidden = !isActive;
+        });
+      });
+    });
+  });
+</script>
+</body>
+</html>

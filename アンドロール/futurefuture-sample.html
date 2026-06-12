@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smooth Scroll Text Animation Sample</title>
+
+  <style>
+    :root {
+      --black: #030303;
+      --white: #f4eee6;
+      --soft-white: rgba(244, 238, 230, 0.76);
+      --dim-white: rgba(244, 238, 230, 0.34);
+      --warm: rgba(142, 112, 86, 0.32);
+      --line: rgba(244, 238, 230, 0.16);
+      --font: "Helvetica Neue", Arial, "Hiragino Sans", "Yu Gothic", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      padding: 22px;
+      color: var(--soft-white);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      mix-blend-mode: difference;
+      pointer-events: none;
+    }
+
+    .intro,
+    .outro {
+      min-height: 100svh;
+      display: grid;
+      align-items: end;
+      padding: 22px;
+      background: var(--black);
+    }
+
+    .intro-inner,
+    .outro-inner {
+      max-width: 780px;
+      padding-bottom: 10vh;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--dim-white);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      font-weight: 200;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: clamp(44px, 14vw, 152px);
+    }
+
+    h2 {
+      font-size: clamp(38px, 11vw, 120px);
+    }
+
+    .lead {
+      max-width: 520px;
+      margin: 28px 0 0;
+      color: var(--soft-white);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .scroll-stage {
+      position: relative;
+      min-height: 520svh;
+      background:
+        radial-gradient(circle at 50% 45%, var(--warm), transparent 34%),
+        linear-gradient(180deg, #030303 0%, #070707 42%, #030303 100%);
+    }
+
+    .sticky-canvas {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .grain {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.16;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black, transparent 72%);
+    }
+
+    .copy-set {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      padding: 8vw;
+      opacity: 0;
+      will-change: opacity, transform, filter;
+    }
+
+    .copy-box {
+      position: relative;
+      width: min(100%, 1080px);
+      min-height: 46svh;
+      display: grid;
+      place-items: center;
+    }
+
+    .word {
+      position: absolute;
+      margin: 0;
+      color: var(--white);
+      font-size: clamp(54px, 18vw, 220px);
+      font-weight: 200;
+      line-height: 0.86;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transform-origin: center;
+      will-change: transform, opacity, filter;
+    }
+
+    .word-main {
+      opacity: 0.78;
+      mix-blend-mode: screen;
+      filter: blur(0px);
+    }
+
+    .word-ghost {
+      opacity: 0.28;
+      color: rgba(244, 238, 230, 0.58);
+      mix-blend-mode: screen;
+      filter: blur(0.5px);
+    }
+
+    .word-shadow {
+      opacity: 0.18;
+      color: rgba(142, 112, 86, 0.9);
+      mix-blend-mode: lighten;
+      filter: blur(1.8px);
+    }
+
+    .caption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      max-width: 340px;
+      color: var(--soft-white);
+      font-size: 12px;
+      line-height: 1.9;
+      letter-spacing: 0.08em;
+      opacity: 0.72;
+    }
+
+    .progress-line {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      z-index: 4;
+      width: calc(100% - 44px);
+      height: 1px;
+      background: var(--line);
+      overflow: hidden;
+    }
+
+    .progress-line span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--soft-white);
+      transform: scaleX(0);
+      transform-origin: left;
+      opacity: 0.72;
+    }
+
+    .outro {
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 720px) {
+      .site-header {
+        padding: 18px;
+      }
+
+      .intro,
+      .outro {
+        padding: 18px;
+      }
+
+      .scroll-stage {
+        min-height: 480svh;
+      }
+
+      .copy-set {
+        padding: 18px;
+      }
+
+      .copy-box {
+        min-height: 58svh;
+      }
+
+      .word {
+        font-size: clamp(50px, 22vw, 116px);
+        line-height: 0.9;
+      }
+
+      .caption {
+        right: auto;
+        left: 0;
+        bottom: -26px;
+        max-width: 280px;
+        font-size: 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-stage {
+        min-height: auto;
+      }
+
+      .sticky-canvas {
+        position: relative;
+        height: auto;
+        display: block;
+        padding: 80px 18px;
+      }
+
+      .copy-set {
+        position: relative;
+        opacity: 1 !important;
+        transform: none !important;
+        min-height: 72svh;
+        padding: 0;
+      }
+
+      .word,
+      .caption {
+        transform: none !important;
+        filter: none !important;
+      }
+
+      .progress-line {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <span>&amp;ROLL</span>
+    <span>SCROLL SAMPLE</span>
+  </header>
+
+  <section class="intro">
+    <div class="intro-inner">
+      <p class="eyebrow">Smooth text overlap animation</p>
+      <h1>quiet motion<br>for dining</h1>
+      <p class="lead">
+        黒背景、白文字、余白、半透明の重なりだけで成立する、
+        レストランサイト向けのスクロール連動テキスト演出サンプルです。
+      </p>
+    </div>
+  </section>
+
+  <main class="scroll-stage">
+    <div class="sticky-canvas">
+      <div class="grain"></div>
+
+      <section class="copy-set" data-scene="01">
+        <div class="copy-box">
+          <p class="word word-shadow">Hidden</p>
+          <p class="word word-ghost">Hidden</p>
+          <p class="word word-main">Hidden</p>
+          <p class="caption">A hidden cafe dining in Shimokitazawa.</p>
+        </div>
+      </section>
+
+      <section class="copy-set" data-scene="02">
+        <div class="copy-box">
+          <p class="word word-shadow">Night</p>
+          <p class="word word-ghost">Night</p>
+          <p class="word word-main">Night</p>
+          <p class="caption">Lunch, cafe, dinner and private parties.</p>
+        </div>
+      </section>
+
+      <section class="copy-set" data-scene="03">
+        <div class="copy-box">
+          <p class="word word-shadow">Sofa</p>
+          <p class="word word-ghost">Sofa</p>
+          <p class="word word-main">Sofa</p>
+          <p class="caption">Soft seats, private rooms, quiet conversations.</p>
+        </div>
+      </section>
+
+      <section class="copy-set" data-scene="04">
+        <div class="copy-box">
+          <p class="word word-shadow">Reserve</p>
+          <p class="word word-ghost">Reserve</p>
+          <p class="word word-main">Reserve</p>
+          <p class="caption">For dates, birthdays and private dining.</p>
+        </div>
+      </section>
+
+      <div class="progress-line" aria-hidden="true">
+        <span></span>
+      </div>
+    </div>
+  </main>
+
+  <section class="outro">
+    <div class="outro-inner">
+      <p class="eyebrow">End of sample</p>
+      <h2>soft landing</h2>
+      <p class="lead">
+        このサンプルを既存サイトへ組み込む場合は、
+        背景やヘッダーはそのまま使い、テキスト演出部分だけをセクションとして移植します。
+      </p>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reduceMotion && window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      const stage = document.querySelector(".scroll-stage");
+      const copySets = gsap.utils.toArray(".copy-set");
+      const progressBar = document.querySelector(".progress-line span");
+
+      gsap.set(copySets, { autoAlpha: 0, scale: 0.98, y: 40 });
+      gsap.set(copySets[0], { autoAlpha: 1, scale: 1, y: 0 });
+
+      copySets.forEach((set, index) => {
+        const main = set.querySelector(".word-main");
+        const ghost = set.querySelector(".word-ghost");
+        const shadow = set.querySelector(".word-shadow");
+        const caption = set.querySelector(".caption");
+
+        gsap.set(main, {
+          xPercent: index % 2 === 0 ? -4 : 4,
+          yPercent: -2,
+          opacity: 0.76,
+        });
+
+        gsap.set(ghost, {
+          xPercent: index % 2 === 0 ? 7 : -7,
+          yPercent: 4,
+          scaleX: 1.04,
+          opacity: 0.24,
+        });
+
+        gsap.set(shadow, {
+          xPercent: index % 2 === 0 ? -10 : 10,
+          yPercent: 8,
+          scaleY: 1.08,
+          opacity: 0.14,
+        });
+
+        gsap.set(caption, {
+          y: 18,
+          opacity: 0,
+        });
+      });
+
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: stage,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1.35,
+          onUpdate: (self) => {
+            gsap.to(progressBar, {
+              scaleX: self.progress,
+              duration: 0.25,
+              ease: "power2.out",
+              overwrite: true,
+            });
+          },
+        },
+      });
+
+      copySets.forEach((set, index) => {
+        const main = set.querySelector(".word-main");
+        const ghost = set.querySelector(".word-ghost");
+        const shadow = set.querySelector(".word-shadow");
+        const caption = set.querySelector(".caption");
+
+        const sceneStart = index * 1.15;
+
+        timeline
+          .to(set, {
+            autoAlpha: 1,
+            scale: 1,
+            y: 0,
+            duration: 0.55,
+            ease: "power2.out",
+          }, sceneStart)
+
+          .to(main, {
+            xPercent: index % 2 === 0 ? 2 : -2,
+            yPercent: 0,
+            scale: 1.02,
+            opacity: 0.84,
+            filter: "blur(0px)",
+            duration: 0.9,
+            ease: "none",
+          }, sceneStart)
+
+          .to(ghost, {
+            xPercent: index % 2 === 0 ? -3 : 3,
+            yPercent: -2,
+            scaleX: 0.98,
+            scaleY: 1.03,
+            opacity: 0.36,
+            filter: "blur(0.8px)",
+            duration: 0.9,
+            ease: "none",
+          }, sceneStart)
+
+          .to(shadow, {
+            xPercent: index % 2 === 0 ? 4 : -4,
+            yPercent: 3,
+            scaleX: 1.06,
+            scaleY: 0.98,
+            opacity: 0.2,
+            filter: "blur(2.4px)",
+            duration: 0.9,
+            ease: "none",
+          }, sceneStart)
+
+          .to(caption, {
+            y: 0,
+            opacity: 0.72,
+            duration: 0.45,
+            ease: "power2.out",
+          }, sceneStart + 0.12);
+
+        if (index !== copySets.length - 1) {
+          timeline
+            .to(set, {
+              autoAlpha: 0,
+              scale: 1.04,
+              y: -44,
+              duration: 0.55,
+              ease: "power2.inOut",
+            }, sceneStart + 0.78)
+
+            .to(main, {
+              xPercent: index % 2 === 0 ? 9 : -9,
+              yPercent: -8,
+              opacity: 0.22,
+              filter: "blur(1.2px)",
+              duration: 0.55,
+              ease: "none",
+            }, sceneStart + 0.78)
+
+            .to(ghost, {
+              xPercent: index % 2 === 0 ? -12 : 12,
+              yPercent: -5,
+              opacity: 0.12,
+              filter: "blur(2px)",
+              duration: 0.55,
+              ease: "none",
+            }, sceneStart + 0.78)
+
+            .to(shadow, {
+              xPercent: index % 2 === 0 ? 14 : -14,
+              yPercent: 6,
+              opacity: 0.08,
+              filter: "blur(3px)",
+              duration: 0.55,
+              ease: "none",
+            }, sceneStart + 0.78);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

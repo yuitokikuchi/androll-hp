@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RESERVE | &ROLL</title>
+  <meta name="description" content="下北沢のカフェダイニング &ROLL のご予約ページです。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="coupon-page">
+  <header class="site-header coupon-page__header">
+    <a class="site-logo" href="index.html">&amp;ROLL</a>
+    <a class="menu-button" href="index.html">BACK</a>
+  </header>
+
+  <main>
+    <section class="coupon-hero" id="top">
+      <div class="coupon-hero__media" aria-hidden="true">
+        <img src="hero-2.jpg" alt="">
+      </div>
+      <div class="coupon-hero__overlay"></div>
+
+      <div class="coupon-hero__content">
+        <p class="hero__small">Reserve your table in Shimokitazawa.</p>
+        <h1>RESERVE</h1>
+        <p class="hero__copy">ご予約は、<br>Webまたはお電話にて。</p>
+      </div>
+    </section>
+
+    <section class="coupon-detail-section reserve-form-section">
+  <div class="coupon-detail">
+    <p class="section__label">RESERVATION</p>
+    <h2>空席確認・ご予約</h2>
+    <p class="lead">
+      下のフォームから予約リクエストを送信できます。
+      この時点では予約確定ではありません。店舗からの確認連絡をもって予約確定となります。
+    </p>
+
+    <form class="reserve-form" action="https://formspree.io/f/xojzklyw" method="post" data-reserve-form>
+  <section class="reserve-step">
+  <h3>人数</h3>
+  <p class="reserve-step__hint">ご来店予定の人数をお選びください。6名以上は席配置を確認してご連絡します。</p>
+
+  <div class="choice-row people-choice-row" role="radiogroup" aria-label="人数">
+    <label>
+      <input type="radio" name="people" value="1名" required>
+      <span>
+        <strong>1名</strong>
+        <small>Solo</small>
+      </span>
+    </label>
+
+    <label>
+      <input type="radio" name="people" value="2名">
+      <span>
+        <strong>2名</strong>
+        <small>Date / Pair</small>
+      </span>
+    </label>
+
+    <label>
+      <input type="radio" name="people" value="3名">
+      <span>
+        <strong>3名</strong>
+        <small>Small Group</small>
+      </span>
+    </label>
+
+    <label>
+      <input type="radio" name="people" value="4名">
+      <span>
+        <strong>4名</strong>
+        <small>Table</small>
+      </span>
+    </label>
+
+    <label>
+      <input type="radio" name="people" value="5名">
+      <span>
+        <strong>5名</strong>
+        <small>Group</small>
+      </span>
+    </label>
+
+    <label>
+      <input type="radio" name="people" value="6名以上">
+      <span>
+        <strong>6名以上</strong>
+        <small>Large Group</small>
+      </span>
+    </label>
+  </div>
+</section>
+
+      <section class="reserve-step">
+  <h3>日付</h3>
+  <p class="reserve-step__hint">ご希望日を選択してください。土日祝日は17:00以降のみ受付です。</p>
+  <div class="reserve-calendar" data-date-options aria-live="polite"></div>
+</section>
+      <section class="reserve-step">
+        <h3>時間</h3>
+        <p class="reserve-step__hint" data-time-help>先に日付を選ぶと、予約可能な時間が表示されます。</p>
+<div class="time-choice-grid" data-time-options aria-live="polite"></div>
+      </section>
+
+      <section class="reserve-step">
+  <h3>コース</h3>
+  <p class="reserve-step__hint">コース未定の場合は、席のみ予約をお選びください。</p>
+
+  <div class="reserve-fields reserve-fields--compact">
+    <label>
+      <span>ご希望コース</span>
+      <small>当日の利用内容に近いものを選択してください</small>
+
+      <select class="reserve-input" name="course" required>
+        <option value="">コースを選択してください</option>
+        <option>席のみ予約</option>
+        <option>平日ランチ限定 メッセージプレート付きランチセット</option>
+        <option>Anniversaryコース</option>
+        <option>平日限定 3時間飲み放題カジュアルコース</option>
+        <option>大人気ローストビーフコース</option>
+        <option>BBQスペアリブコース</option>
+        <option>40種以上の2時間単品飲み放題</option>
+        <option>貸切・パーティー相談</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+      <section class="reserve-step">
+  <h3>席タイプ</h3>
+  <p class="reserve-step__hint">ご希望に近い席タイプをお選びください。確約ではなくリクエストとして承ります。</p>
+
+  <div class="choice-row choice-row--seat seat-choice-row" role="radiogroup" aria-label="席タイプ">
+    <label>
+      <input type="radio" name="seat" value="指定なし" required>
+      <span>
+        <strong>指定なし</strong>
+        <small>空席状況に合わせてご案内</small>
+      </span>
+    </label>
+
+    <label>
+      <input type="radio" name="seat" value="ソファ席">
+      <span>
+        <strong>ソファ席</strong>
+        <small>ゆっくり過ごしたい方に</small>
+      </span>
+    </label>
+
+    <label>
+      <input type="radio" name="seat" value="個室">
+      <span>
+        <strong>個室</strong>
+        <small>記念日や少人数利用に</small>
+      </span>
+    </label>
+
+    <label>
+      <input type="radio" name="seat" value="貸切相談">
+      <span>
+        <strong>貸切相談</strong>
+        <small>15名以上の利用相談</small>
+      </span>
+    </label>
+  </div>
+</section>
+
+      <section class="reserve-step">
+        <h3>お客様情報</h3>
+        <div class="reserve-fields">
+  <label>
+    <span>お名前</span>
+    <small>ご予約代表者様のお名前</small>
+    <input class="reserve-input" type="text" name="name" autocomplete="name" placeholder="例：山田 太郎" required>
+  </label>
+
+  <label>
+    <span>電話番号</span>
+    <small>店舗から確認連絡をする場合があります</small>
+    <input class="reserve-input" type="tel" name="tel" autocomplete="tel" placeholder="例：09012345678" required>
+  </label>
+
+  <label>
+    <span>ご要望・メッセージプレート内容</span>
+    <small>記念日利用、クーポン利用、苦手な食材など</small>
+    <textarea class="reserve-input" name="message" rows="5" placeholder="例：誕生日プレート希望 / メッセージ「Happy Birthday」"></textarea>
+  </label>
+</div>
+      </section>
+
+      <p class="reserve-note">
+        このフォーム送信時点では予約確定ではありません。店舗からの確認連絡をもって予約確定となります。
+      </p>
+
+      <button class="line-button reserve-submit" type="submit">予約入力内容を送信する</button>
+      <p class="reserve-form__status" data-reserve-status aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+    <section class="coupon-detail-section">
+      <div class="coupon-detail">
+        <p class="section__label">INFORMATION</p>
+        <h2>予約時に伝える内容</h2>
+
+        <ul class="coupon-terms">
+          <li>ご来店日</li>
+          <li>ご来店時間</li>
+          <li>人数</li>
+          <li>お名前</li>
+          <li>電話番号</li>
+          <li>コース利用の有無</li>
+          <li>メッセージプレート希望の有無</li>
+          <li>貸切・パーティー利用のご相談</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="coupon-detail-section">
+      <div class="coupon-detail">
+        <p class="section__label">SHOP</p>
+        <h2>&amp;ROLL</h2>
+
+        <dl class="coupon-detail__price">
+          <div>
+            <dt>ADDRESS</dt>
+            <dd>東京都世田谷区北沢2-19-17 サワダヤビル3F-B</dd>
+          </div>
+          <div>
+            <dt>TEL</dt>
+            <dd>03-6450-8630</dd>
+          </div>
+          <div>
+            <dt>OPEN</dt>
+            <dd>11:30〜23:00 / 料理L.O. 22:00 / ドリンクL.O. 22:30</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>&amp;ROLL</strong>
+      <span>Shimokitazawa Cafe Dining</span>
+    </div>
+
+    <ul>
+      <li><a href="#top">Back to Top</a></li>
+      <li><a href="index.html">Back to Home</a></li>
+    </ul>
+
+    <small>© &amp;ROLL</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
