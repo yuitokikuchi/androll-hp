@@ -1,0 +1,532 @@
+/* =========================
+   RESERVE PAGE FIX ONLY
+   reserve.html専用
+========================= */
+
+body.reserve-page {
+  overflow-x: hidden;
+  background: #030303;
+}
+
+body.reserve-page main {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body.reserve-page .coupon-hero {
+  min-height: 72svh;
+  padding: 84px 18px 64px;
+}
+
+body.reserve-page .coupon-hero__content {
+  width: 100%;
+  max-width: 760px;
+}
+
+body.reserve-page .coupon-hero h1 {
+  margin: 0 0 20px;
+  font-size: clamp(52px, 18vw, 120px);
+  line-height: 0.9;
+  word-break: keep-all;
+}
+
+body.reserve-page .hero__copy {
+  font-size: clamp(26px, 8vw, 44px);
+  line-height: 1.25;
+}
+
+body.reserve-page .coupon-detail-section {
+  width: 100%;
+  padding: 72px 18px;
+  overflow-x: hidden;
+}
+
+body.reserve-page .coupon-detail {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+body.reserve-page .coupon-detail h2 {
+  font-size: clamp(30px, 9vw, 72px);
+  line-height: 1.15;
+}
+
+body.reserve-page .lead {
+  max-width: 100%;
+  margin-top: 24px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.reserve-form {
+  width: 100%;
+  margin-top: 42px;
+}
+
+.reserve-step {
+  width: 100%;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(246, 240, 232, 0.14);
+}
+
+.reserve-step h3 {
+  margin: 0 0 8px;
+  color: #f6f0e8;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+.reserve-step__hint {
+  margin: 0 0 18px;
+  color: rgba(246, 240, 232, 0.54);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* 人数・席タイプ */
+.choice-row,
+.people-choice-row,
+.seat-choice-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.choice-row label,
+.people-choice-row label,
+.seat-choice-row label {
+  display: block;
+  min-width: 0;
+}
+
+.choice-row input,
+.people-choice-row input,
+.seat-choice-row input,
+.date-choice input,
+.time-choice input {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.choice-row label > span,
+.people-choice-row label > span,
+.seat-choice-row label > span {
+  display: grid;
+  align-content: center;
+  min-height: 86px;
+  width: 100%;
+  padding: 13px 10px;
+  border: 1px solid rgba(246, 240, 232, 0.2);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(246, 240, 232, 0.9);
+  overflow: hidden;
+}
+
+.choice-row strong,
+.people-choice-row strong,
+.seat-choice-row strong {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.choice-row small,
+.people-choice-row small,
+.seat-choice-row small {
+  display: block;
+  margin-top: 6px;
+  color: rgba(246, 240, 232, 0.48);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.choice-row input:checked + span,
+.people-choice-row input:checked + span,
+.seat-choice-row input:checked + span {
+  background: #f6f0e8;
+  color: #030303;
+  border-color: #f6f0e8;
+}
+
+.choice-row input:checked + span small,
+.people-choice-row input:checked + span small,
+.seat-choice-row input:checked + span small {
+  color: rgba(3, 3, 3, 0.58);
+}
+
+/* カレンダー */
+.reserve-calendar {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(246, 240, 232, 0.16);
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+}
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(246, 240, 232, 0.12);
+}
+
+.calendar-title strong {
+  display: block;
+  color: #f6f0e8;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.calendar-title span {
+  display: block;
+  color: rgba(246, 240, 232, 0.38);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.calendar-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.calendar-nav button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(246, 240, 232, 0.18);
+  color: #f6f0e8;
+}
+
+.calendar-week,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.calendar-week {
+  margin-top: 14px;
+  color: rgba(246, 240, 232, 0.4);
+  font-size: 10px;
+  text-align: center;
+}
+
+.calendar-grid {
+  margin-top: 8px;
+}
+
+.date-choice {
+  min-width: 0;
+}
+
+.date-choice > span {
+  display: grid;
+  align-content: center;
+  min-height: 54px;
+  padding: 6px 3px;
+  border: 1px solid rgba(246, 240, 232, 0.18);
+  background: rgba(255, 255, 255, 0.025);
+  overflow: hidden;
+  text-align: center;
+}
+
+.date-choice__month,
+.date-choice__label,
+.date-choice__note {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.date-choice__month {
+  color: rgba(246, 240, 232, 0.42);
+  font-size: 9px;
+}
+
+.date-choice__label {
+  margin-top: 2px;
+  color: #f6f0e8;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.date-choice__note {
+  margin-top: 3px;
+  color: rgba(246, 240, 232, 0.42);
+  font-size: 7px;
+}
+
+.date-choice input:checked + span {
+  background: #f6f0e8;
+  color: #030303;
+  border-color: #f6f0e8;
+}
+
+.date-choice input:checked + span .date-choice__month,
+.date-choice input:checked + span .date-choice__label,
+.date-choice input:checked + span .date-choice__note {
+  color: #030303;
+}
+
+.date-choice.is-disabled > span {
+  opacity: 0.22;
+}
+
+/* 時間 */
+.time-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.time-choice > span {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  border: 1px solid rgba(246, 240, 232, 0.2);
+  background: rgba(255, 255, 255, 0.025);
+  color: #f6f0e8;
+  text-align: center;
+}
+
+.time-choice__label {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.time-choice input:checked + span {
+  background: #f6f0e8;
+  color: #030303;
+  border-color: #f6f0e8;
+}
+
+/* 入力欄 */
+.reserve-fields {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+.reserve-fields label {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(246, 240, 232, 0.14);
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.reserve-fields label span {
+  color: rgba(246, 240, 232, 0.62);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.reserve-fields label small {
+  color: rgba(246, 240, 232, 0.42);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.reserve-input,
+.reserve-fields input,
+.reserve-fields textarea,
+.reserve-fields select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid rgba(246, 240, 232, 0.18);
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.24);
+  color: #f6f0e8;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.reserve-fields textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.reserve-fields input::placeholder,
+.reserve-fields textarea::placeholder {
+  color: rgba(246, 240, 232, 0.36);
+}
+
+.reserve-note {
+  margin-top: 28px;
+  color: rgba(246, 240, 232, 0.58);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.reserve-submit {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.reserve-form__status {
+  margin-top: 16px;
+  color: #f6f0e8;
+  font-size: 13px;
+}
+
+body.reserve-page .footer {
+  padding-bottom: 72px;
+}
+
+/* PCだけ少し広げる */
+@media (min-width: 720px) {
+  body.reserve-page .coupon-hero {
+    min-height: 82svh;
+    padding: 104px 34px 96px;
+  }
+
+  body.reserve-page .coupon-detail-section {
+    padding: 120px 34px;
+  }
+
+  .choice-row,
+  .people-choice-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .seat-choice-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .time-choice-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .reserve-submit {
+    width: auto;
+    min-width: 320px;
+  }
+}
+/* =========================
+   RESERVE MAIN ACTIONS
+========================= */
+
+.reserve-main-actions {
+  width: 100%;
+  margin-top: 48px;
+  padding: 28px 0 42px;
+}
+
+.reserve-main-actions__inner {
+  position: relative;
+  width: 100%;
+  padding: 28px 18px;
+  border: 1px solid rgba(246, 240, 232, 0.16);
+  background:
+    linear-gradient(135deg, rgba(246, 240, 232, 0.08), rgba(255, 255, 255, 0.015)),
+    rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+}
+
+.reserve-main-actions__inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at top right, rgba(246, 240, 232, 0.16), transparent 36%);
+}
+
+.reserve-main-actions .eyebrow,
+.reserve-consult-heading .eyebrow {
+  position: relative;
+  margin: 0 0 14px;
+  color: rgba(246, 240, 232, 0.46);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+.reserve-main-actions h2,
+.reserve-consult-heading h2 {
+  position: relative;
+  margin: 0;
+  color: #f6f0e8;
+  font-size: clamp(30px, 8vw, 58px);
+  font-weight: 300;
+  line-height: 1.08;
+}
+
+.reserve-main-actions p,
+.reserve-consult-heading p {
+  position: relative;
+  margin: 18px 0 0;
+  color: rgba(246, 240, 232, 0.66);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.reserve-action-buttons {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.reserve-action {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  padding: 14px 18px;
+  border: 1px solid rgba(246, 240, 232, 0.22);
+  color: #f6f0e8;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-decoration: none;
+}
+
+.reserve-action--primary {
+  background: #f6f0e8;
+  color: #030303;
+  border-color: #f6f0e8;
+}
+
+.reserve-action--secondary {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.reserve-action-note {
+  margin-top: 14px !important;
+  color: rgba(246, 240, 232, 0.4) !important;
+  font-size: 11px !important;
+}
+
+.reserve-consult-heading {
+  margin-top: 24px;
+  padding-top: 42px;
+  border-top: 1px solid rgba(246, 240, 232, 0.14);
+}
+
+@media (min-width: 720px) {
+  .reserve-main-actions {
+    margin-top: 72px;
+    padding: 36px 0 56px;
+  }
+
+  .reserve-main-actions__inner {
+    padding: 42px;
+  }
+
+  .reserve-action-buttons {
+    grid-template-columns: 1.2fr 0.8fr;
+    max-width: 620px;
+  }
+}

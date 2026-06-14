@@ -755,14 +755,24 @@ function createTimeOptions(dateValue) {
     const hour = Math.floor(minutes / 60);
     const minute = minutes % 60;
     const time = `${padNumber(hour)}:${padNumber(minute)}`;
+
     const label = document.createElement("label");
+    const input = document.createElement("input");
+    const card = document.createElement("span");
+    const text = document.createElement("span");
 
     label.className = "time-choice";
-    label.innerHTML = `
-      <input type="radio" name="time" value="${time}" required>
-      <span><span class="time-choice__label">${time}</span></span>
-    `;
 
+    input.type = "radio";
+    input.name = "time";
+    input.value = time;
+    input.required = true;
+
+    text.className = "time-choice__label";
+    text.textContent = time;
+
+    card.appendChild(text);
+    label.append(input, card);
     reserveTimeOptions.appendChild(label);
   }
 
@@ -772,7 +782,6 @@ function createTimeOptions(dateValue) {
       : "11:30〜22:00の間で15分おきに選択できます。";
   }
 }
-
 
   let calendarMonthOffset = 0;
 let selectedDateValue = "";
@@ -790,28 +799,52 @@ function createDateOptions() {
   const firstDay = new Date(year, month, 1).getDay();
   const lastDate = new Date(year, month + 1, 0).getDate();
 
-  reserveDateOptions.innerHTML = `
-    <div class="calendar-head">
-      <div class="calendar-title">
-        <strong>${year}.${padNumber(month + 1)}</strong>
-        <span>SELECT DATE</span>
-      </div>
-      <div class="calendar-nav">
-        <button type="button" data-calendar-prev ${calendarMonthOffset === 0 ? "disabled" : ""} aria-label="前の月へ">←</button>
-        <button type="button" data-calendar-next aria-label="次の月へ">→</button>
-      </div>
-    </div>
-    <div class="calendar-week">
-      ${weekLabels.map((label) => `<span>${label}</span>`).join("")}
-    </div>
-    <div class="calendar-grid" data-calendar-grid></div>
-  `;
+  reserveDateOptions.innerHTML = "";
 
-  const calendarGrid = reserveDateOptions.querySelector("[data-calendar-grid]");
-  const previousButton = reserveDateOptions.querySelector("[data-calendar-prev]");
-  const nextButton = reserveDateOptions.querySelector("[data-calendar-next]");
+  const calendarHead = document.createElement("div");
+  calendarHead.className = "calendar-head";
 
-  if (!calendarGrid) return;
+  const calendarTitle = document.createElement("div");
+  calendarTitle.className = "calendar-title";
+
+  const titleText = document.createElement("strong");
+  titleText.textContent = `${year}.${padNumber(month + 1)}`;
+
+  const titleSub = document.createElement("span");
+  titleSub.textContent = "SELECT DATE";
+
+  calendarTitle.append(titleText, titleSub);
+
+  const calendarNav = document.createElement("div");
+  calendarNav.className = "calendar-nav";
+
+  const previousButton = document.createElement("button");
+  previousButton.type = "button";
+  previousButton.textContent = "←";
+  previousButton.setAttribute("aria-label", "前の月へ");
+  if (calendarMonthOffset === 0) previousButton.disabled = true;
+
+  const nextButton = document.createElement("button");
+  nextButton.type = "button";
+  nextButton.textContent = "→";
+  nextButton.setAttribute("aria-label", "次の月へ");
+
+  calendarNav.append(previousButton, nextButton);
+  calendarHead.append(calendarTitle, calendarNav);
+
+  const calendarWeek = document.createElement("div");
+  calendarWeek.className = "calendar-week";
+
+  weekLabels.forEach((weekLabel) => {
+    const weekItem = document.createElement("span");
+    weekItem.textContent = weekLabel;
+    calendarWeek.appendChild(weekItem);
+  });
+
+  const calendarGrid = document.createElement("div");
+  calendarGrid.className = "calendar-grid";
+
+  reserveDateOptions.append(calendarHead, calendarWeek, calendarGrid);
 
   for (let blank = 0; blank < firstDay; blank += 1) {
     const emptyCell = document.createElement("div");
@@ -823,20 +856,35 @@ function createDateOptions() {
     const date = new Date(year, month, day);
     const dateValue = formatDateValue(date);
     const isPastDate = date < today;
-const isClosed = isClosedDay(dateValue);
-const dinnerOnly = isWeekendOrHoliday(dateValue);
-const label = document.createElement("label");
-    label.className = `date-choice${isPastDate || isClosed ? " is-disabled" : ""}`;
-    label.innerHTML = `
-      <input type="radio" name="date" value="${dateValue}" required ${isPastDate || isClosed ? "disabled" : ""} ${selectedDateValue === dateValue ? "checked" : ""}>: ""}>
-      <span>
-        <span class="date-choice__month">${weekLabels[date.getDay()]}</span>
-        <span class="date-choice__label">${day}</span>
-       <span class="date-choice__note">${isClosed ? "CLOSED" : dinnerOnly ? "DINNER ONLY" : "LUNCH / DINNER"}</span>
-      </span>
-    `;
+    const dinnerOnly = isWeekendOrHoliday(dateValue);
 
-    const input = label.querySelector("input");
+    const label = document.createElement("label");
+    label.className = `date-choice${isPastDate ? " is-disabled" : ""}`;
+
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "date";
+    input.value = dateValue;
+    input.required = true;
+    input.disabled = isPastDate;
+    input.checked = selectedDateValue === dateValue;
+
+    const card = document.createElement("span");
+
+    const week = document.createElement("span");
+    week.className = "date-choice__month";
+    week.textContent = weekLabels[date.getDay()];
+
+    const dayNumber = document.createElement("span");
+    dayNumber.className = "date-choice__label";
+    dayNumber.textContent = String(day);
+
+    const note = document.createElement("span");
+    note.className = "date-choice__note";
+    note.textContent = dinnerOnly ? "DINNER ONLY" : "LUNCH / DINNER";
+
+    card.append(week, dayNumber, note);
+    label.append(input, card);
 
     input.addEventListener("change", () => {
       selectedDateValue = dateValue;
@@ -857,6 +905,7 @@ const label = document.createElement("label");
     createDateOptions();
   });
 }
+
 
 createDateOptions();
 

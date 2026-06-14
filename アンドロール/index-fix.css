@@ -1,0 +1,94 @@
+/* =========================
+   INDEX FIX
+   スマホ版：COURSE DETAIL 修正
+========================= */
+
+@media (max-width: 719px) {
+  .course-modal {
+    padding: 16px !important;
+    overflow-y: auto !important;
+  }
+
+  .course-modal__dialog {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92svh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background: #070707 !important;
+    border: 1px solid rgba(246, 240, 232, 0.16) !important;
+  }
+
+  .course-modal__photo {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .course-modal__photo img {
+    display: block !important;
+    width: 100% !important;
+    height: 220px !important;
+    max-height: 220px !important;
+    object-fit: cover !important;
+  }
+
+  .course-modal__content {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 24px 20px 34px !important;
+    background: #070707 !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  .course-modal__label,
+  #courseModalTitle,
+  .course-modal__meta,
+  .course-modal__description,
+  .course-modal__sections,
+  .course-modal__sections * {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .course-modal__meta {
+    margin: 12px 0 0 !important;
+    color: rgba(246, 240, 232, 0.68) !important;
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+    letter-spacing: 0.08em !important;
+  }
+
+  .course-modal__description {
+    margin: 14px 0 0 !important;
+    color: rgba(246, 240, 232, 0.86) !important;
+    font-size: 13px !important;
+    line-height: 1.9 !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  .course-modal__close {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 20 !important;
+    margin-left: auto !important;
+  }
+
+  .course-modal .line-button {
+    width: 100% !important;
+    margin-top: 24px !important;
+  }
+}

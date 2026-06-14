@@ -6,8 +6,9 @@
   <title>RESERVE | &ROLL</title>
   <meta name="description" content="下北沢のカフェダイニング &ROLL のご予約ページです。">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reserve-fix.css">
 </head>
-<body class="coupon-page">
+<body class="coupon-page reserve-page">
   <header class="site-header coupon-page__header">
     <a class="site-logo" href="index.html">&amp;ROLL</a>
     <a class="menu-button" href="index.html">BACK</a>
@@ -35,167 +36,34 @@
       下のフォームから予約リクエストを送信できます。
       この時点では予約確定ではありません。店舗からの確認連絡をもって予約確定となります。
     </p>
+<section class="reserve-main-actions">
+  <div class="reserve-main-actions__inner">
+    <p class="eyebrow">ONLINE RESERVATION</p>
+    <h2>空席確認・通常予約</h2>
+    <p>
+      通常のご予約は、空席状況を確認できる食べログページよりお願いいたします。<br>
+      貸切・団体利用・記念日プレートなどのご相談は、下のフォームよりお問い合わせください。
+    </p>
 
-    <form class="reserve-form" action="https://formspree.io/f/xojzklyw" method="post" data-reserve-form>
-  <section class="reserve-step">
-  <h3>人数</h3>
-  <p class="reserve-step__hint">ご来店予定の人数をお選びください。6名以上は席配置を確認してご連絡します。</p>
+    <div class="reserve-action-buttons">
+      <a class="reserve-action reserve-action--primary" href="https://tabelog.com/tokyo/A1318/A131802/13180133/" target="_blank" rel="noopener">
+        食べログで空席を確認する
+      </a>
 
-  <div class="choice-row people-choice-row" role="radiogroup" aria-label="人数">
-    <label>
-      <input type="radio" name="people" value="1名" required>
-      <span>
-        <strong>1名</strong>
-        <small>Solo</small>
-      </span>
-    </label>
+      <a class="reserve-action reserve-action--secondary" href="tel:05055717787">
+        電話で予約する
+      </a>
+    </div>
 
-    <label>
-      <input type="radio" name="people" value="2名">
-      <span>
-        <strong>2名</strong>
-        <small>Date / Pair</small>
-      </span>
-    </label>
-
-    <label>
-      <input type="radio" name="people" value="3名">
-      <span>
-        <strong>3名</strong>
-        <small>Small Group</small>
-      </span>
-    </label>
-
-    <label>
-      <input type="radio" name="people" value="4名">
-      <span>
-        <strong>4名</strong>
-        <small>Table</small>
-      </span>
-    </label>
-
-    <label>
-      <input type="radio" name="people" value="5名">
-      <span>
-        <strong>5名</strong>
-        <small>Group</small>
-      </span>
-    </label>
-
-    <label>
-      <input type="radio" name="people" value="6名以上">
-      <span>
-        <strong>6名以上</strong>
-        <small>Large Group</small>
-      </span>
-    </label>
+    <p class="reserve-action-note">
+      ※ 空席状況・通常予約は食べログページよりご確認ください。
+    </p>
   </div>
 </section>
 
-      <section class="reserve-step">
-  <h3>日付</h3>
-  <p class="reserve-step__hint">ご希望日を選択してください。土日祝日は17:00以降のみ受付です。</p>
-  <div class="reserve-calendar" data-date-options aria-live="polite"></div>
+
 </section>
-      <section class="reserve-step">
-        <h3>時間</h3>
-        <p class="reserve-step__hint" data-time-help>先に日付を選ぶと、予約可能な時間が表示されます。</p>
-<div class="time-choice-grid" data-time-options aria-live="polite"></div>
-      </section>
-
-      <section class="reserve-step">
-  <h3>コース</h3>
-  <p class="reserve-step__hint">コース未定の場合は、席のみ予約をお選びください。</p>
-
-  <div class="reserve-fields reserve-fields--compact">
-    <label>
-      <span>ご希望コース</span>
-      <small>当日の利用内容に近いものを選択してください</small>
-
-      <select class="reserve-input" name="course" required>
-        <option value="">コースを選択してください</option>
-        <option>席のみ予約</option>
-        <option>平日ランチ限定 メッセージプレート付きランチセット</option>
-        <option>Anniversaryコース</option>
-        <option>平日限定 3時間飲み放題カジュアルコース</option>
-        <option>大人気ローストビーフコース</option>
-        <option>BBQスペアリブコース</option>
-        <option>40種以上の2時間単品飲み放題</option>
-        <option>貸切・パーティー相談</option>
-      </select>
-    </label>
-  </div>
-</section>
-
-      <section class="reserve-step">
-  <h3>席タイプ</h3>
-  <p class="reserve-step__hint">ご希望に近い席タイプをお選びください。確約ではなくリクエストとして承ります。</p>
-
-  <div class="choice-row choice-row--seat seat-choice-row" role="radiogroup" aria-label="席タイプ">
-    <label>
-      <input type="radio" name="seat" value="指定なし" required>
-      <span>
-        <strong>指定なし</strong>
-        <small>空席状況に合わせてご案内</small>
-      </span>
-    </label>
-
-    <label>
-      <input type="radio" name="seat" value="ソファ席">
-      <span>
-        <strong>ソファ席</strong>
-        <small>ゆっくり過ごしたい方に</small>
-      </span>
-    </label>
-
-    <label>
-      <input type="radio" name="seat" value="個室">
-      <span>
-        <strong>個室</strong>
-        <small>記念日や少人数利用に</small>
-      </span>
-    </label>
-
-    <label>
-      <input type="radio" name="seat" value="貸切相談">
-      <span>
-        <strong>貸切相談</strong>
-        <small>15名以上の利用相談</small>
-      </span>
-    </label>
-  </div>
-</section>
-
-      <section class="reserve-step">
-        <h3>お客様情報</h3>
-        <div class="reserve-fields">
-  <label>
-    <span>お名前</span>
-    <small>ご予約代表者様のお名前</small>
-    <input class="reserve-input" type="text" name="name" autocomplete="name" placeholder="例：山田 太郎" required>
-  </label>
-
-  <label>
-    <span>電話番号</span>
-    <small>店舗から確認連絡をする場合があります</small>
-    <input class="reserve-input" type="tel" name="tel" autocomplete="tel" placeholder="例：09012345678" required>
-  </label>
-
-  <label>
-    <span>ご要望・メッセージプレート内容</span>
-    <small>記念日利用、クーポン利用、苦手な食材など</small>
-    <textarea class="reserve-input" name="message" rows="5" placeholder="例：誕生日プレート希望 / メッセージ「Happy Birthday」"></textarea>
-  </label>
-</div>
-      </section>
-
-      <p class="reserve-note">
-        このフォーム送信時点では予約確定ではありません。店舗からの確認連絡をもって予約確定となります。
-      </p>
-
-      <button class="line-button reserve-submit" type="submit">予約入力内容を送信する</button>
-      <p class="reserve-form__status" data-reserve-status aria-live="polite"></p>
-    </form>
+   
   </div>
 </section>
 

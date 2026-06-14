@@ -6,6 +6,8 @@
   <meta name="description" content="下北沢の路地に佇むカフェダイニング &ROLL。ランチ、カフェ、ディナー、貸切パーティーまで。">
   <title>&ROLL | Shimokitazawa Cafe Dining</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reserve-fix.css">
+  <link rel="stylesheet" href="index-fix.css">
 </head>
 <body>
   <header class="site-header">
@@ -744,28 +746,12 @@
       </div>
     </section>
 
-    <section class="reserve stack-section reveal" id="reserve">
-  <p class="section__label">RESERVE</p>
-  <h2>ご予約はWebまたはお電話にて。</h2>
-  <p>
-    貸切やパーティー利用もお気軽にご相談ください。
-  </p>
-
-  <div class="button-row">
-    <a class="line-button" href="reserve.html">RESERVE / 予約する</a>
-    <a class="line-button" href="coupon.html">COUPON / クーポン詳細を見る</a>
-    <a class="line-button" href="reserve.html">RESERVE / 予約する</a>
-  </div>
-</section>
-  <!-- 予約リンクを変更する場合はhrefを編集してください -->
-  <a class="line-button" href="reserve.html">RESERVE / 予約する</a>
-
-  <!-- クーポン詳細ページへのリンク -->
-  <a class="line-button" href="coupon.html">COUPON / クーポン詳細を見る</a>
-
-  <!-- 電話番号を変更する場合はhrefと表示文言を編集してください -->
-  <a class="line-button" href="reserve.html">RESERVE / 予約する</a>
-</div>
+      <section class="reserve stack-section reveal" id="reserve">
+      <p class="section__label">RESERVE</p>
+      <h2>ご予約はWebフォームにて。</h2>
+      <p>
+        貸切やパーティー利用もお気軽にご相談ください。
+      </p>
     </section>
   </main>
 
@@ -775,19 +761,17 @@
       <span>Shimokitazawa Cafe Dining</span>
     </div>
     <ul>
-      <!-- Instagramリンクを変更する場合はhrefを編集してください -->
-      <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.instagram.com/_and_roll?igsh=MXAzbGJidjI3NWVsNQ==" target="_blank" rel="noopener">Instagram</a></li>
       <li><a href="#access">Contact</a></li>
-      <li><a href="#reserve">Reserve</a></li>
+      <li><a href="reserve.html">Reserve</a></li>
       <li><a href="#access">Access</a></li>
     </ul>
     <small>© &amp;ROLL</small>
   </footer>
 
-<a class="fixed-reserve" href="reserve.html">RESERVE / 予約する</a>
+  <!-- スマホ画面下に固定表示する予約ボタン。これは消さない。 -->
+  <a class="fixed-reserve" href="reserve.html">RESERVE / 予約する</a>
 
-  <!-- 予約リンクを変更する場合はhrefを編集してください -->
- <a class="line-button" href="reserve.html">RESERVE / 予約する</a>
   <div class="course-modal" id="courseModal" aria-hidden="true">
     <div class="course-modal__backdrop" data-course-modal-close></div>
     <article class="course-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
